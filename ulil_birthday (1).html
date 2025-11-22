@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Journey of Ulil – 25th Birthday</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-main: #020617;
+      --bg-card: rgba(15, 23, 42, 0.92);
+      --bg-card-soft: rgba(15, 23, 42, 0.78);
+      --accent-gold: #fbbf24;
+      --accent-gold-soft: rgba(251, 191, 36, 0.18);
+      --accent-blue: #38bdf8;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.5);
+      --shadow-strong: 0 22px 60px rgba(0, 0, 0, 0.85);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 16px;
+    }
+
+    .bg-texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08) 0, transparent 55%),
+        radial-gradient(circle at 80% 10%, rgba(251, 191, 36, 0.1) 0, transparent 55%),
+        radial-gradient(circle at 30% 90%, rgba(96, 165, 250, 0.08) 0, transparent 55%);
+      z-index: -2;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(148, 163, 184, 0.16) 1px, transparent 0),
+        radial-gradient(circle at 80% 80%, rgba(148, 163, 184, 0.16) 1px, transparent 0),
+        linear-gradient(
+          rgba(30, 41, 59, 0.4) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(30, 41, 59, 0.4) 1px,
+          transparent 1px
+        );
+      background-size:
+        180px 180px,
+        180px 180px,
+        40px 40px,
+        40px 40px;
+      opacity: 0.35;
+      mix-blend-mode: soft-light;
+      z-index: -1;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 860px;
+      margin-inline: auto;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.96));
+      border-radius: 28px;
+      box-shadow: var(--shadow-strong);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 100vh;
+    }
+
+    .app-header {
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.8)
+      );
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .orb {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 30%, #facc15, transparent 55%),
+        radial-gradient(circle at 75% 80%, #f97316, transparent 55%);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.85);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orb::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: inherit;
+      border: 1px solid rgba(15, 23, 42, 0.5);
+      box-shadow: inset 0 0 18px rgba(30, 64, 175, 0.7);
+    }
+
+    .title-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .title-main {
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .title-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag-chip {
+      font-size: 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 5px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: radial-gradient(circle at top, rgba(30, 64, 175, 0.8), rgba(15, 23, 42, 0.9));
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+    }
+
+    .hero {
+      padding: 18px 18px 14px;
+      border-bottom: 1px dashed rgba(55, 65, 81, 0.9);
+    }
+
+    .hero-inner {
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(30, 64, 175, 0.75), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(22, 163, 74, 0.55), transparent 55%),
+        linear-gradient(135deg, #020617, #020617);
+      border: 1px solid rgba(30, 64, 175, 0.8);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.3;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.8) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero-compass {
+      position: absolute;
+      right: -26px;
+      bottom: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 250, 251, 0.05);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(241, 245, 249, 0.22), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(30, 64, 175, 0.65), transparent 70%),
+        radial-gradient(circle at center, rgba(15, 23, 42, 0.8), #020617);
+      overflow: hidden;
+      opacity: 0.9;
+    }
+
+    .hero-compass-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: inherit;
+      border: 1px solid rgba(249, 250, 251, 0.08);
+    }
+
+    .hero-compass-line {
+      position: absolute;
+      inset: 50%;
+      width: 2px;
+      height: 110%;
+      background: linear-gradient(to bottom, rgba(251, 191, 36, 0.8), transparent);
+      transform-origin: top;
+      transform: translate(-50%, -50%) rotate(-22deg);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+    }
+
+    .hero-heading {
+      max-width: 70%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(248, 250, 252, 0.7);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin: 0 0 4px;
+      color: #f9fafb;
+      text-shadow: 0 0 16px rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 260px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #fbbf24, #f97316);
+      color: #111827;
+      box-shadow: 0 10px 24px rgba(248, 250, 252, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(248, 250, 252, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.9);
+    }
+
+    .btn-icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .main {
+      padding: 0 16px 18px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.7) transparent;
+    }
+
+    .main::-webkit-scrollbar {
+      width: 6px;
+    }
+    .main::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .main::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.6);
+      border-radius: 999px;
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 14px;
+    }
+
+    .nav-chip {
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease,
+        color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .nav-chip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.8);
+    }
+
+    .nav-chip.active {
+      border-color: var(--accent-gold);
+      color: #fefce8;
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.15), rgba(15, 23, 42, 0.98));
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-chip.active .nav-chip-dot {
+      background: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 14px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(51, 65, 85, 0.95);
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .panel.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-pill {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .panel-body {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .panel-body p {
+      margin: 0 0 8px;
+    }
+
+    .panel-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .divider-soft {
+      border: none;
+      border-top: 1px dashed rgba(75, 85, 99, 0.95);
+      margin: 10px 0 8px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    .badge.gold {
+      border-color: rgba(251, 191, 36, 0.7);
+      background: rgba(251, 191, 36, 0.12);
+      color: #fef3c7;
+    }
+
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 14px;
+      width: 1px;
+      bottom: -6px;
+      background: rgba(55, 65, 81, 0.95);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    .timeline-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(148, 163, 184, 0.9);
+      margin-bottom: 2px;
+    }
+
+    .timeline-text {
+      color: var(--text-main);
+    }
+
+    .reasons-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .toggle-btn {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease,
+        color 0.12s ease, transform 0.12s ease;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(15, 23, 42, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .toggle-btn.active {
+      border-color: var(--accent-gold);
+      color: #fefce8;
+      background: rgba(251, 191, 36, 0.15);
+    }
+
+    .reasons-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.22s ease;
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+    }
+
+    .reasons-list.expanded {
+      max-height: 420px;
+    }
+
+    .reasons-list li {
+      margin-bottom: 6px;
+    }
+
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .coupon-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .coupon {
+      position: relative;
+      padding: 10px 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(75, 85, 99, 0.95);
+      background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.16), rgba(15, 23, 42, 0.96));
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .coupon-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(249, 250, 251, 0.8);
+    }
+
+    .coupon-title {
+      font-size: 0.9rem;
+      color: #fef9c3;
+      font-weight: 600;
+    }
+
+    .coupon-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .coupon-tag {
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      color: #fef9c3;
+      font-size: 0.68rem;
+      background: rgba(251, 191, 36, 0.14);
+    }
+
+    .coupon-orbit {
+      position: absolute;
+      right: -16px;
+      bottom: -22px;
+      width: 74px;
+      height: 74px;
+      border-radius: 999px;
+      border: 1px dashed rgba(248, 250, 252, 0.2);
+      opacity: 0.7;
+    }
+
+    .coupon-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border-radius: inherit;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .photobox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .photobox-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background: rgba(15, 23, 42, 0.96);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        border-color 0.12s ease;
+      min-height: 120px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 9px;
+    }
+
+    .photobox-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.95);
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .photobox-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(249, 250, 251, 0.86);
+    }
+
+    .photobox-caption {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .photobox-tag {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.94);
+      position: absolute;
+      top: 8px;
+      left: 8px;
+    }
+
+    .photobox-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(15, 23, 42, 0.92), transparent 40%);
+    }
+
+    .photobox-placeholder {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: screen;
+      opacity: 0.18;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(148, 163, 184, 0.7), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(37, 99, 235, 0.7), transparent 60%);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      max-width: 420px;
+      width: 100%;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: var(--shadow-strong);
+      padding: 14px 14px 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(75, 85, 99, 0.95);
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+    }
+
+    .modal-close:hover {
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .modal-body {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .modal-photo-box {
+      border-radius: 16px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.98));
+      min-height: 150px;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(148, 163, 184, 0.7), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(55, 65, 81, 0.85), transparent 60%);
+    }
+
+    .modal-photo-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 10px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.96), transparent 50%);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .playlist-box {
+      border-radius: 16px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      padding: 10px;
+      background: radial-gradient(circle at top, rgba(30, 64, 175, 0.42), rgba(15, 23, 42, 0.98));
+      font-size: 0.8rem;
+    }
+
+    .playlist-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(226, 232, 240, 0.88);
+    }
+
+    .playlist-title {
+      font-size: 0.93rem;
+      color: #e5e7eb;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .playlist-note {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .footer-note {
+      padding: 4px 2px 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        max-height: none;
+        border-radius: 20px;
+      }
+
+      .hero-heading {
+        max-width: 100%;
+      }
+
+      .hero-compass {
+        opacity: 0.55;
+        width: 120px;
+        height: 120px;
+        right: -34px;
+        bottom: -36px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      .app-header {
+        padding-inline: 12px;
+      }
+      .hero {
+        padding-inline: 12px;
+      }
+      .main {
+        padding-inline: 10px;
+      }
+      .hero-inner {
+        padding: 14px 12px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-texture"></div>
+  <div class="bg-grid"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="title-block">
+        <div class="title-main">THE JOURNEY OF ULIL</div>
+        <div class="title-sub">A small corner of the internet dedicated to his 25th year.</div>
+      </div>
+      <div class="tag-chip">
+        <span class="tag-dot"></span>
+        <span>AGE 25 • YEAR OF ADVENTURE</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-grid"></div>
+        <div class="hero-compass">
+          <div class="hero-compass-inner"></div>
+          <div class="hero-compass-line"></div>
+        </div>
+        <div class="hero-heading">
+          <div class="hero-eyebrow">Prologue</div>
+          <h1 class="hero-title">For a boy who became a man long before 25.</h1>
+          <p class="hero-sub">
+            This is not about us. This is about you — the way you exist, survive, and keep walking,
+            even when the map in front of you looks blurred.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-panel-target="prologue">
+              <span class="btn-icon">▶</span>
+              <span>Begin the journey</span>
+            </button>
+            <button class="btn btn-ghost" data-panel-target="reasons">
+              <span class="btn-icon">★</span>
+              <span>25 things I love about you</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main">
+      <div class="nav-row">
+        <div class="nav-chip active" data-panel-target="prologue">
+          <span class="nav-chip-dot"></span>
+          Prologue
+        </div>
+        <div class="nav-chip" data-panel-target="journey">
+          <span class="nav-chip-dot"></span>
+          Ups & Downs
+        </div>
+        <div class="nav-chip" data-panel-target="reasons">
+          <span class="nav-chip-dot"></span>
+          25 Reasons
+        </div>
+        <div class="nav-chip" data-panel-target="photobox">
+          <span class="nav-chip-dot"></span>
+          Photobox
+        </div>
+        <div class="nav-chip" data-panel-target="coupons">
+          <span class="nav-chip-dot"></span>
+          Future gifts
+        </div>
+        <div class="nav-chip" data-panel-target="playlist">
+          <span class="nav-chip-dot"></span>
+          Playlist
+        </div>
+        <div class="nav-chip" data-panel-target="letter">
+          <span class="nav-chip-dot"></span>
+          Letter
+        </div>
+      </div>
+
+      <section id="panel-prologue" class="panel active">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Prologue</span>
+          </div>
+          <div class="panel-pill">A short note about who you are</div>
+        </div>
+        <div class="panel-body">
+          <p>
+            Di dunia yang berisik, ada satu orang yang nggak banyak cerita, tapi setiap langkahnya
+            meninggalkan jejak. Orang yang kadang keliatan biasa aja di mata dunia, tapi kalau
+            dilihat pelan-pelan, ternyata cara dia bertahan itu luar biasa.
+          </p>
+          <p>
+            Nama itu: <strong>Ulil</strong>.<br />
+            Tahun ini, kamu masuk umur 25. Di angka ini, mungkin kamu lagi nggak merasa jadi apa-apa.
+            Tapi buat aku, 25 ini bukan tentang "sudah jadi apa". 25 ini tentang seberapa jauh kamu
+            udah jalan, walaupun sering terasa sendirian.
+          </p>
+          <p>
+            Halaman kecil ini cuma pengingat: kamu berarti, kamu dilihat, dan keberadaan kamu di
+            dunia ini beneran bikin bedanya sendiri.
+          </p>
+          <hr class="divider-soft" />
+          <p class="muted">
+            &mdash; This is your page. About you. For you. The rest of the world can wait.
+          </p>
+        </div>
+      </section>
+
+      <section id="panel-journey" class="panel">
+        <div class="panel-header two-col">
+          <div class="panel-title">
+            <span>Ups & Downs</span>
+          </div>
+          <div class="panel-pill">The things you went through (even when no one was watching)</div>
+        </div>
+        <div class="panel-body two-col">
+          <div>
+            <p class="muted">Trials you survived</p>
+            <ul class="timeline">
+              <li class="timeline-item">
+                <div class="timeline-label">FAR FROM HOME</div>
+                <div class="timeline-text">
+                  Hari-hari kerja jauh dari rumah, dari keluarga, dari hal-hal yang familiar. Tempat
+                  yang sepi, kadang terlalu tenang sampai rasanya bising di kepala sendiri.
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-label">HEAVY DAYS</div>
+                <div class="timeline-text">
+                  Badan capek, pikiran penuh, tapi besok tetap bangun dan berangkat lagi. Nggak ada
+                  tepuk tangan, tapi kamu tetap jalan.
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-label">QUIET BATTLES</div>
+                <div class="timeline-text">
+                  Rasa ragu sama diri sendiri, pertanyaan "gue cukup nggak sih?", "gue ngapain
+                  sih?" yang datang diam-diam, tapi tetap kamu hadapi sendirian.
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-label">LONELY CHECKPOINTS</div>
+                <div class="timeline-text">
+                  Momen-momen penting yang lewat gitu aja, tanpa perayaan besar. Cuma kamu, ruang
+                  yang itu-itu lagi, dan game di tangan kamu.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p class="muted">Victories you earned (maybe you never called them that)</p>
+            <ul class="timeline">
+              <li class="timeline-item">
+                <div class="timeline-label">YOU STAYED</div>
+                <div class="timeline-text">
+                  Kamu bisa aja berhenti, balik, atau kabur. Tapi kamu memilih bertahan. Kadang itu
+                  udah lebih berani dari apa pun.
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-label">YOU STILL CARE</div>
+                <div class="timeline-text">
+                  Di tengah capeknya hari, kamu masih bisa peduli sama orang lain. Masih bisa bikin
+                  orang lain merasa aman, bahkan cuma lewat obrolan singkat.
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-label">YOU KEEP YOUR WORLD</div>
+                <div class="timeline-text">
+                  Kamu masih punya hal-hal kecil yang kamu suka: game, musik, cerita. Itu artinya,
+                  di dalam semua lelah, kamu masih menyisakan ruang buat diri sendiri.
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-label">YOU ARE STILL HERE</div>
+                <div class="timeline-text">
+                  Dan yang paling besar: kamu masih ada di sini. Di dunia ini. Di tahun ini. Di umur
+                  25 ini. Buat aku, itu pencapaian yang nggak semua orang punya.
+                </div>
+              </li>
+            </ul>
+            <div class="badge-row">
+              <div class="badge gold">This chapter is still being written.</div>
+              <div class="badge">And I'm grateful I get to see a little bit of it.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-reasons" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>25 things I love about you</span>
+          </div>
+          <div class="panel-pill">There are more than 25, but let's start here.</div>
+        </div>
+        <div class="panel-body">
+          <div class="reasons-header">
+            <p class="muted">
+              Scroll pelan-pelan. Baca satu-satu. Ini bukan daftar sempurna, cuma potongan kecil
+              dari hal-hal yang bikin aku sayang sama kamu.
+            </p>
+            <button class="toggle-btn" id="reasons-toggle">
+              <span>Open the list</span>
+              <span>▾</span>
+            </button>
+          </div>
+          <ol class="reasons-list" id="reasons-list">
+            <li>Cara kamu ngerti sesuatu tanpa perlu dijelasin panjang.</li>
+            <li>Ketegasan kamu waktu ngomong, tapi hati kamu sebenarnya lembut banget.</li>
+            <li>Cara kamu bertahan, bahkan di hari-hari di mana kamu sendiri nggak yakin kenapa.</li>
+            <li>Cara kamu bangun hidup di tempat yang mungkin banyak orang nggak sanggup lama-lama.</li>
+            <li>Sense of humor kamu yang random, tapi justru itu yang bikin hangat.</li>
+            <li>Wajah kamu waktu fokus main game, seolah dunia di sekeliling pelan-pelan ngeblur.</li>
+            <li>Cara kamu mikirin orang lain, bahkan pas kamu lagi nggak baik-baik aja.</li>
+            <li>Senyum kecil kamu yang muncul tiba-tiba waktu ada hal sepele yang kamu suka.</li>
+            <li>Cara kamu dengerin, meskipun jawabannya cuma "hmm" atau satu dua kalimat pendek.</li>
+            <li>Keberanian kamu buat mulai lagi, bahkan setelah beberapa hal bikin kamu kapok.</li>
+            <li>Kesabaran kamu menghadapi hari yang sama terus-menerus.</li>
+            <li>Cara kamu jaga batas, tapi tetap bisa bikin orang lain merasa aman.</li>
+            <li>Caramu menghargai hal-hal kecil yang orang lain sering lewatin begitu saja.</li>
+            <li>Fakta bahwa kamu masih punya mimpi, walaupun nggak selalu kamu omongin ke siapa-siapa.</li>
+            <li>Cara kamu ketawa pas nemu sesuatu yang benar-benar lucu buat kamu.</li>
+            <li>Cara kamu jadi "rumah" tanpa kamu sadari, buat orang-orang yang nyaman di dekat kamu.</li>
+            <li>Cara kamu milih diam, padahal kamu bisa aja marah besar kalau mau.</li>
+            <li>Ketulusan kamu, yang nggak selalu kamu pamerkan, tapi kerasa dari cara kamu bersikap.</li>
+            <li>Cara kamu tetap jadi diri kamu sendiri, tanpa ikut-ikutan ributnya dunia.</li>
+            <li>Cara kamu ngejaga cerita-cerita yang dikasih ke kamu.</li>
+            <li>Cara kamu lihat dunia lewat hal-hal yang kamu suka: game, musik, momen-momen kecil.</li>
+            <li>Fakta bahwa kamu masih di sini, di dunia ini, di umur 25 ini.</li>
+            <li>Cara kamu jalan pelan tapi tetap maju, meskipun nggak semua orang sadar.</li>
+            <li>Cara kamu bikin aku ngerasa lebih tenang, bahkan cuma lewat kehadiran kamu.</li>
+            <li>Dan yang ke-25: karena kamu adalah kamu. Bukan versi siapa-siapa. Itu udah lebih dari cukup.</li>
+          </ol>
+          <p class="muted" style="margin-top: 8px;">
+            &mdash; If you ever forget why you matter, you can come back to this list.
+          </p>
+        </div>
+      </section>
+
+      <section id="panel-photobox" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Photobox</span>
+          </div>
+          <div class="panel-pill">Two frames, for now. One frame, someday.</div>
+        </div>
+        <div class="panel-body">
+          <p>
+            Belum ada foto kita bareng. Belum satu frame. Tapi bukan berarti ceritanya nggak jalan.
+            Untuk sekarang, fotonya masih pisah dulu. Nanti suatu hari, dua frame ini bakal ketemu
+            di tempat yang sama.
+          </p>
+          <div class="photobox-grid">
+            <div class="photobox-card" data-photo="ulil">
+              <div class="photobox-placeholder" aria-hidden="true"></div>
+              <div class="photobox-overlay"></div>
+              <div class="photobox-tag">PLAYER ONE</div>
+              <div>
+                <div class="photobox-label">Ulil</div>
+                <div class="photobox-caption">His side of the story. His angle. His world.</div>
+              </div>
+            </div>
+            <div class="photobox-card" data-photo="jeje">
+              <div class="photobox-placeholder" aria-hidden="true"></div>
+              <div class="photobox-overlay"></div>
+              <div class="photobox-tag">PLAYER TWO (COMING SOON)</div>
+              <div>
+                <div class="photobox-label">Me</div>
+                <div class="photobox-caption">Holding my side of the frame, waiting for the same map.</div>
+              </div>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: 8px;">
+            &mdash; You can replace these with real photos later. For now, it's just a promise that
+            one day, these frames won't be separate anymore.
+          </p>
+        </div>
+      </section>
+
+      <section id="panel-coupons" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Future gifts</span>
+          </div>
+          <div class="panel-pill">Redeemable when we finally meet.</div>
+        </div>
+        <div class="panel-body">
+          <p>
+            Hadiah fisiknya nanti nyusul pas kita ketemu. Tapi mulai dari sekarang, kamu udah punya
+            beberapa "kupon" yang bisa kamu simpan dulu.
+          </p>
+          <div class="coupon-grid">
+            <div class="coupon">
+              <div class="coupon-label">GIFT TICKET</div>
+              <div class="coupon-title">One cinema date, on me.</div>
+              <div class="coupon-meta">Popcorn, minum, dan semua komentar random selama film berjalan termasuk.</div>
+              <div class="coupon-tag">Valid once we meet.</div>
+              <div class="coupon-orbit" aria-hidden="true"></div>
+            </div>
+            <div class="coupon">
+              <div class="coupon-label">GIFT TICKET</div>
+              <div class="coupon-title">A game session together.</div>
+              <div class="coupon-meta">Entah di studio, di ruang sewa, atau di mana pun kamu merasa paling "home".</div>
+              <div class="coupon-tag">Player one: you.</div>
+              <div class="coupon-orbit" aria-hidden="true"></div>
+            </div>
+            <div class="coupon">
+              <div class="coupon-label">GIFT TICKET</div>
+              <div class="coupon-title">A day by the water.</div>
+              <div class="coupon-meta">Beach day, lake, atau apa pun yang kamu pilih. Kita duduk, makan, dan diem pun nggak apa-apa.</div>
+              <div class="coupon-tag">Weather optional.</div>
+              <div class="coupon-orbit" aria-hidden="true"></div>
+            </div>
+            <div class="coupon">
+              <div class="coupon-label">GIFT TICKET</div>
+              <div class="coupon-title">A physical gift, waiting.</div>
+              <div class="coupon-meta">Sesuatu yang bisa kamu pegang. Bukan cuma link seperti ini.</div>
+              <div class="coupon-tag">Already planned.</div>
+              <div class="coupon-orbit" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: 8px;">
+            &mdash; Simpan halaman ini. Anggap saja ini inventory kecil milik kamu.
+          </p>
+        </div>
+      </section>
+
+      <section id="panel-playlist" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Playlist</span>
+          </div>
+          <div class="panel-pill">Songs for a long-distance adventurer.</div>
+        </div>
+        <div class="panel-body">
+          <div class="playlist-box">
+            <div class="playlist-tag">SOME TRACKS FOR YOU</div>
+            <div class="playlist-title">"For Ulil, on his 25th."</div>
+            <p class="playlist-note">
+              Di sini nanti kamu bisa taruh link playlist Spotify kamu (atau kita) — lagu-lagu yang
+              rasanya cocok sama perjalanan kamu sejauh ini. Untuk sekarang, anggap saja ini masih
+              kosong, kayak slot misi yang belum kamu claim di game.
+            </p>
+            <p class="playlist-note">
+              Kamu bisa isi dengan lagu yang bikin kamu tenang, atau lagu yang paling sering kamu
+              ulang diam-diam.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-letter" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>Letter</span>
+          </div>
+          <div class="panel-pill">Not an essay. Just things I really mean.</div>
+        </div>
+        <div class="panel-body">
+          <p>
+            Ulil,
+          </p>
+          <p>
+            Di usia 25 ini, aku nggak akan bilang kamu harus jadi apa, atau harus sudah sejauh apa.
+            Dunia udah cukup sering nanya hal itu ke kamu.
+          </p>
+          <p>
+            Aku cuma mau bilang: terima kasih karena kamu masih di sini. Masih bangun tiap hari.
+            Masih kerja, masih jalan, masih nyari cara supaya hidup ini masuk akal buat kamu.
+          </p>
+          <p>
+            Kamu nggak harus selalu kuat. Nggak harus selalu kelihatan baik-baik aja. Nggak harus
+            selalu punya jawaban. Kamu manusia, yang udah bertahan di banyak hal yang mungkin
+            nggak semua orang bakal ngerti.
+          </p>
+          <p>
+            Semoga tahun ini sedikit lebih ramah ke kamu. Semoga badan kamu lebih sehat, kepala
+            kamu lebih ringan, dan hati kamu punya tempat yang aman buat istirahat.
+          </p>
+          <p>
+            Kamu layak dapat itu semua. Beneran layak.
+          </p>
+          <p>
+            Aku nggak tahu persis ke depan bakal kayak apa. Tapi dari jauh, aku ngeliat kamu, dan
+            aku bangga kamu masih terus jalan.
+          </p>
+          <p>
+            Selamat ulang tahun yang ke-25, Ulil.<br />
+            Semoga dunia perlahan-lahan jadi tempat yang lebih lembut buat kamu.
+          </p>
+          <p style="margin-top: 10px;">
+            &mdash; Jeje
+          </p>
+          <hr class="divider-soft" />
+          <p class="muted">
+            &mdash; Consider this a save point. You can always come back here on the days you
+            forget how far you've come.
+          </p>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        Built for you, on a quiet day, from somewhere far away &mdash; by someone who thinks of you often.
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="photo-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="photo-modal-title">Photo</div>
+        <button class="modal-close" id="photo-modal-close">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-photo-box">
+          <div class="modal-photo-placeholder"></div>
+          <div class="modal-photo-text" id="photo-modal-text">
+            Replace this with a real photo later. For now, it's just a placeholder for the frame
+            you haven't taken yet.
+          </div>
+        </div>
+        <p class="muted" id="photo-modal-caption">
+          You can describe the photo here, or leave it as a secret between you and your memory.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const panels = document.querySelectorAll(".panel");
+    const navChips = document.querySelectorAll(".nav-chip");
+    const heroButtons = document.querySelectorAll("[data-panel-target]");
+
+    function activatePanel(panelId) {
+      panels.forEach((panel) => {
+        if (panel.id === "panel-" + panelId) {
+          panel.classList.add("active");
+        } else {
+          panel.classList.remove("active");
+        }
+      });
+
+      navChips.forEach((chip) => {
+        const target = chip.getAttribute("data-panel-target");
+        if (target === panelId) {
+          chip.classList.add("active");
+        } else {
+          chip.classList.remove("active");
+        }
+      });
+    }
+
+    heroButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-panel-target");
+        if (!target) return;
+        activatePanel(target);
+        const main = document.querySelector(".main");
+        if (main) {
+          main.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
+
+    navChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const target = chip.getAttribute("data-panel-target");
+        if (!target) return;
+        activatePanel(target);
+      });
+    });
+
+    const reasonsToggle = document.getElementById("reasons-toggle");
+    const reasonsList = document.getElementById("reasons-list");
+    if (reasonsToggle && reasonsList) {
+      reasonsToggle.addEventListener("click", () => {
+        const expanded = reasonsList.classList.toggle("expanded");
+        reasonsToggle.classList.toggle("active", expanded);
+        const span = reasonsToggle.querySelector("span");
+        if (span) {
+          span.textContent = expanded ? "Close the list" : "Open the list";
+        }
+      });
+    }
+
+    const photoCards = document.querySelectorAll(".photobox-card");
+    const photoModal = document.getElementById("photo-modal");
+    const photoModalTitle = document.getElementById("photo-modal-title");
+    const photoModalText = document.getElementById("photo-modal-text");
+    const photoModalCaption = document.getElementById("photo-modal-caption");
+    const photoModalClose = document.getElementById("photo-modal-close");
+
+    function openPhotoModal(type) {
+      if (!photoModal) return;
+      if (type === "ulil") {
+        photoModalTitle.textContent = "Ulil's frame";
+        photoModalText.textContent =
+          "This is where a real photo of you will live one day. The version of you that survived 25 years of everything the world threw at you.";
+        photoModalCaption.textContent =
+          "You can change this box later into a real photo and a caption that feels the most 'you'.";
+      } else {
+        photoModalTitle.textContent = "My frame";
+        photoModalText.textContent =
+          "This is my side of the frame. For now, it's just a placeholder — waiting for the day we finally stand in front of the same camera.";
+        photoModalCaption.textContent =
+          "One day, these two boxes won't be separated anymore. For now, this is enough.";
+      }
+      photoModal.classList.add("active");
+    }
+
+    if (photoCards && photoModal && photoModalClose) {
+      photoCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const type = card.getAttribute("data-photo");
+          openPhotoModal(type);
+        });
+      });
+
+      photoModalClose.addEventListener("click", () => {
+        photoModal.classList.remove("active");
+      });
+
+      photoModal.addEventListener("click", (event) => {
+        if (event.target === photoModal) {
+          photoModal.classList.remove("active");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          photoModal.classList.remove("active");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
